@@ -1,5 +1,7 @@
 # AIVariant: a deeplearning based somatic variant detector for highly contaminated tumor samples
 
+VERSION: `0.15.1`
+
 ## Publication
 Please cite "".
 
@@ -57,6 +59,33 @@ or if you have multiple gpus and want to specify the gpu id:
 #Run the following commands inside the git cloned directory
 cd AIVariant
 CUDA_VISIBLE_DEVICES={gpu id} bash run.sh -i {input environment name} -e {evaluation environment name} -t {tumor BAM file path} -n {normal BAM file path} -r {reference FASTA file path} -g {hg19 or hg38 depends on the reference} -o {output directory path} -d {estimated depth of input bam files}
+```
+
+## Docker
+
+> `https://hub.docker.com/repository/docker/daylilyinformatics/aivariant/tags/0.15/`
+
+```bash
+docker pull daylilyinformatics/aivariant:0.15
+```
+
+## Singularity
+
+```bash
+apptainer pull docker://daylilyinformatics/aivariant:0.14
+
+apptainer run aivariant aivariant_0.14.sif
+bash
+cd /opt/AIVariant/AIVarient
+bash run.sh \
+        -i input_env \
+        -e eval_env \
+        -t $tumor_bam \
+        -n $normal_bam \
+        -r $ref_fasta \
+        -g $genome_build \
+        -d $depth \
+        -o $output_dir >> $log 2>&1;
 ```
 
 
